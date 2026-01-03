@@ -1,0 +1,72 @@
+MySQL Connector/J Download Instructions
+========================================
+
+The MySQL Connector/J JAR file is required to run this application.
+
+OPTION 1: Download from MySQL Official Website
+-----------------------------------------------
+1. Visit: https://dev.mysql.com/downloads/connector/j/
+2. Select "Platform Independent" from the dropdown
+3. Download the ZIP archive (mysql-connector-j-8.0.33.zip)
+4. Extract the ZIP file
+5. Find the file: mysql-connector-java-8.0.33.jar
+6. Copy it to this lib/ folder
+
+OPTION 2: Direct Download Link
+-------------------------------
+https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-8.0.33.zip
+
+OPTION 3: Maven Repository
+---------------------------
+If you prefer, you can download from Maven Central:
+https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar
+
+OPTION 4: Using Maven (if you have Maven installed)
+----------------------------------------------------
+mvn dependency:get -Dartifact=com.mysql:mysql-connector-j:8.0.33
+
+Then find the JAR in your local Maven repository:
+~/.m2/repository/com/mysql/mysql-connector-j/8.0.33/
+
+File Details
+------------
+Filename: mysql-connector-java-8.0.33.jar
+Size: ~2.4 MB
+Version: 8.0.33
+License: GPL v2 with FOSS exception
+
+After Download
+--------------
+1. Place the JAR file in this lib/ folder
+2. The file should be: lib/mysql-connector-java-8.0.33.jar
+3. Compile and run the application
+
+Verification
+------------
+After placing the file, verify it exists:
+
+Windows:
+  dir lib\mysql-connector-java-8.0.33.jar
+
+Linux/macOS:
+  ls -l lib/mysql-connector-java-8.0.33.jar
+
+Alternative Versions
+--------------------
+If version 8.0.33 is not available, you can use other 8.x versions:
+- mysql-connector-java-8.0.30.jar
+- mysql-connector-java-8.0.31.jar
+- mysql-connector-java-8.0.32.jar
+
+If using a different version, update the filename in:
+- compile.sh / compile.bat
+- run.sh / run.bat
+- IDE project settings
+
+Need Help?
+----------
+If you encounter issues downloading:
+1. Check your internet connection
+2. Try a different browser
+3. Use a download manager
+4. Contact your instructor for assistance

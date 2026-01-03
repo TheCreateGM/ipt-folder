@@ -1,0 +1,67 @@
+SETUP INSTRUCTIONS FOR TRIPLE A BUNDLE HOUSE
+=============================================
+
+STEP 1: Download MySQL Connector
+---------------------------------
+Download mysql-connector-java-5.1.30.jar (or 5.1.31) from:
+https://dev.mysql.com/downloads/connector/j/5.1.html
+
+Or use this direct link for 5.1.30:
+https://repo1.maven.org/maven2/mysql/mysql-connector-java/5.1.30/mysql-connector-java-5.1.30.jar
+
+Place the jar file in the same directory as your Java files:
+C:\Users\axogm\Documents\IPT\Revision\
+
+
+STEP 2: Setup MySQL Database
+-----------------------------
+1. Start MySQL server (XAMPP, WAMP, or standalone MySQL)
+
+2. Open MySQL command line or phpMyAdmin
+
+3. Run the database_setup.sql file:
+   mysql -u root -p < database_setup.sql
+   
+   OR copy and paste the SQL commands from database_setup.sql
+
+
+STEP 3: Configure Database Connection
+--------------------------------------
+Edit DatabaseConnection.java if needed:
+- URL: jdbc:mysql://localhost:3306/triple_a_bundle
+- USER: root
+- PASSWORD: (your MySQL password)
+
+
+STEP 4: Compile the Application
+--------------------------------
+Open PowerShell in the project directory and run:
+
+javac -cp ".;mysql-connector-java-5.1.30.jar" *.java
+
+
+STEP 5: Run the Application
+----------------------------
+java -cp ".;mysql-connector-java-5.1.30.jar" TripleABundleHouse
+
+
+TROUBLESHOOTING
+---------------
+Error: "MySQL JDBC Driver not found"
+Solution: Ensure the jar file is in the same directory and the filename matches exactly
+
+Error: "Connection failed"
+Solution: 
+- Check if MySQL server is running
+- Verify database 'triple_a_bundle' exists
+- Check username/password in DatabaseConnection.java
+
+Error: "Access denied"
+Solution: Update PASSWORD in DatabaseConnection.java with your MySQL root password
+
+
+QUICK TEST WITHOUT DATABASE
+----------------------------
+The application will now show a warning dialog if the database is not connected,
+but will still open the main window. Database features will be disabled until
+connection is established.
